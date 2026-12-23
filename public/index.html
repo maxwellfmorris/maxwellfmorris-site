@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwell F. Morris</title>
+<meta name="claude:search" content="Personal website of Maxwell F. Morris. It has a sky with drifting clouds, a short introduction, work history, the Bindie book and wine pairing app he created, and a rotating carousel of his photographs.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Open sky at the top, night below; photos float on both */
+:root{--night:#0b1418;--card:#13232a;--line:#24373f;--ink:#f4f8fa;--muted:#a9bcc4;--sky:#2a679f;--sun:#f4b274;--display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--muted);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.02em}h3{font-size:1.5rem}
+a{color:var(--ink);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+p{margin:.7em 0}img{max-width:100%}figure{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;background:#fff;color:#0b1418;text-decoration:none;font-weight:500;transition:transform .25s}.btn:hover{transform:translateY(-2px)}
+.ghost{background:rgba(255,255,255,.14);color:#fff}
+</style>
+</head>
+<body>
+<style>
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1040px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-radius:14px;background:rgba(11,20,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.95rem}
+nav a{text-decoration:none;padding:6px 14px;border-radius:8px}nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.14)}
+nav .home{margin-right:auto;font-family:var(--display);font-size:1.2rem}
+@media(max-width:600px){nav .home{flex-basis:100%}nav a{padding:5px 10px}}
+</style>
+<nav aria-label="Sections"><a class="home" href="#home">Maxwell F. Morris</a><a href="#work">Work</a><a href="#bindie">Bindie</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
+<style>
+.sky{position:relative;overflow:hidden;background:linear-gradient(#1d4f86 0%,#3a7bb3 45%,#8fb6d6 72%,var(--night) 100%);text-align:center;padding:150px 0 40px}
+.cloud{position:absolute;top:0;left:0;height:100%;width:calc(100% + 1600px);background-repeat:repeat-x;background-size:1600px 100%;animation:drift 70s linear infinite;will-change:transform;pointer-events:none}
+.cloud.b{animation-duration:130s;opacity:.6}
+@keyframes drift{to{transform:translate3d(-1600px,0,0)}}
+.sky .wrap{position:relative}
+h1{font-size:clamp(3.4rem,10vw,7.5rem);letter-spacing:-.025em;color:#fff}
+.lede{max-width:44ch;margin:24px auto 30px;color:#fff;font-size:1.2rem;text-shadow:0 1px 12px rgba(9,40,70,.45)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ask input[type=email]{order:3;flex-basis:100%;min-width:0;border:0;border-top:1px solid #dbe5e9;outline:0;background:none;color:#0b1418;font:400 .95rem var(--body);padding:10px 10px 4px}.ask input::placeholder{color:#51666f}
+.ask{flex-wrap:wrap;display:flex;align-items:flex-end;gap:8px;max-width:520px;margin:0 auto;padding:8px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(9,30,55,.3)}
+.ask:focus-within{outline:3px solid var(--sun)}
+.ask textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:#0b1418;font:400 1.05rem/1.5 var(--body);padding:8px 10px;max-height:160px}
+.ask textarea::placeholder{color:#51666f}
+.ask button{border:0;border-radius:10px;padding:10px 20px;background:#0b1418;color:#fff;font:500 1rem var(--body);cursor:pointer}
+.sent{max-width:520px;margin:14px auto 0;color:#fff;font-size:.95rem;background:rgba(11,20,24,.55);border-radius:12px;padding:10px 14px}
+.sent button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.alt{margin-top:14px}
+.rise{max-width:560px;margin:56px auto 0;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.rise img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:22px;border:6px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.rise figcaption{font-size:.95rem;padding-top:12px;color:var(--muted)}
+@keyframes rise{from{transform:translateY(90px)}}
+</style>
+<header class="sky" id="sky"><div class="cloud b" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div>
+<div class="wrap"><h1>Maxwell F. Morris</h1>
+<p class="lede">I live in Boston after five years in Denver. I like to read, ski, run, golf and fly fish, and I created Bindie, a book and wine pairing app.</p>
+<form id="ask" class="ask" name="question"><p hidden><label>Leave empty <input name="company"></label></p><label for="q" class="sr">Ask me anything</label>
+<textarea id="q" name="question" rows="1" maxlength="1000" placeholder="Ask me anything" required></textarea>
+<button type="submit">Send</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
+<p id="sent" class="sent" role="status" hidden></p>
+<p class="alt"><a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a></p>
+<figure class="rise"><img src="img/river.jpg" alt="Fly fishing in a mountain river with a bulldog alongside"><figcaption>Fly fishing in Fraser, Colorado, with Darla the bulldog</figcaption></figure></div></header>
+<style>
+.band{overflow:hidden;padding:28px 0;border-bottom:1px solid var(--line)}
+.track{display:flex;width:max-content;animation:slide 50s linear infinite}
+.track a{flex:none;margin-right:16px}.track img{display:block;height:clamp(180px,28vw,300px);width:auto;max-width:none;border-radius:16px}
+.band:hover .track,.band:focus-within .track{animation-play-state:paused}@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+@supports (animation-timeline:view()){.ease{animation:ease linear both;animation-timeline:view();animation-range:entry 0% entry 55%}@keyframes ease{from{opacity:.15;transform:translateY(48px)}}}
+.roles{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px}
+.roles li{display:grid;grid-template-columns:170px 1fr;gap:4px 24px;padding:20px 24px;background:var(--card);border-radius:14px;color:var(--ink);transition:transform .25s}
+.roles li:hover{transform:translateX(6px)}.roles li span:first-child{color:var(--muted)}
+.panel{background:linear-gradient(140deg,#4a1f33,#13232a 70%);border-radius:24px;padding:clamp(28px,6vw,64px);text-align:center}
+.panel p{max-width:56ch;margin:22px auto 30px;color:var(--ink)}
+.panel .acts{gap:12px}
+@media(max-width:640px){.roles li{grid-template-columns:1fr}}
+</style>
+<main id="home-view">
+<div class="band"><div class="track"><a href="#photos"><img src="img/redrock.jpg" alt="Valley of the Gods, Utah" width="1600" height="1066"></a><a href="#photos"><img src="img/kyoto.jpg" alt="Kyoto" width="900" height="1600"></a><a href="#photos"><img src="img/bison.jpg" alt="Bison in the Badlands" width="1600" height="1067"></a><a href="#photos"><img src="img/summit.jpg" alt="The Adirondacks, New York" width="1501" height="1000"></a><a href="#photos"><img src="img/london.jpg" alt="London" width="1600" height="900"></a><a href="#photos"><img src="img/train.jpg" alt="Orange Line, Boston" width="1600" height="900"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/redrock.jpg" alt="Valley of the Gods, Utah" width="1600" height="1066"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/kyoto.jpg" alt="Kyoto" width="900" height="1600"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/bison.jpg" alt="Bison in the Badlands" width="1600" height="1067"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/summit.jpg" alt="The Adirondacks, New York" width="1501" height="1000"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/london.jpg" alt="London" width="1600" height="900"></a><a tabindex="-1" aria-hidden="true" href="#photos"><img src="img/train.jpg" alt="Orange Line, Boston" width="1600" height="900"></a></div></div>
+<section id="work"><div class="wrap ease"><h2>Work</h2>
+<p>I work in software sales. The longer version is on <a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a>.</p>
+<ul class="roles">
+<li><span>2024 to present</span><span>Account Executive, Gusto</span></li>
+<li><span>2021 to 2024</span><span>Business Development Representative, then Account Executive, Salesforce</span></li>
+<li><span>2020 to 2021</span><span>Business Development Representative, Nordson EFD</span></li>
+</ul>
+<p>Business Administration, Johnson &amp; Wales University, where I also played lacrosse.</p></div></section>
+<section id="bindie"><div class="wrap ease"><div class="panel"><h2>Bindie</h2><p>Bindie started with Shea, my fiance. Shea is an avid reader and came up with the idea, and I created the app to pair books with wine. Tell it what you're reading and it suggests a bottle to match the book's mood and setting. You can save pairings, follow friends and join the monthly book club.</p>
+<div class="acts"><a class="btn" href="https://apps.apple.com/us/app/bindie/id6792808996">Get it on the App Store</a><a class="btn ghost" href="https://bindie.ai/">Visit bindie.ai</a></div></div></div></section>
+</main>
+<style>
+#photos{padding:150px 0 72px;text-align:center;overflow:hidden;background:linear-gradient(#1d4f86,var(--night) 70%);min-height:80vh}
+.stage{position:relative;height:calc(min(70vw,720px)*.68);margin-top:40px;touch-action:pan-y}
+.slide{position:absolute;left:50%;top:0;width:min(70vw,720px);height:100%;margin-left:calc(min(70vw,720px)/-2);border-radius:20px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .9s,filter .9s;cursor:pointer}
+.slide div{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.55)}
+.slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+#cap{min-height:1.6em;color:var(--ink);margin:22px 16px}
+.ctl{display:flex;justify-content:center;gap:10px}
+.ctl button{font:500 .95rem var(--body);color:var(--ink);background:rgba(255,255,255,.12);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+</style>
+<section id="photos" aria-roledescription="carousel"><h2>From the road and the trail</h2>
+<div class="stage" id="stage"><figure class="slide" data-cap="Fly fishing in Fraser, Colorado, with Darla the bulldog"><div style="background-image:url(img/river.jpg)"></div><img src="img/river.jpg" alt="Fly fishing in a mountain river with a bulldog alongside"></figure><figure class="slide" data-cap="Valley of the Gods, Utah"><div style="background-image:url(img/redrock.jpg)"></div><img src="img/redrock.jpg" alt="Red sandstone butte in low sun"></figure><figure class="slide" data-cap="Kyoto"><div style="background-image:url(img/kyoto.jpg)"></div><img src="img/kyoto.jpg" alt="Pagoda silhouetted against a sunset"></figure><figure class="slide" data-cap="Bison in the Badlands"><div style="background-image:url(img/bison.jpg)"></div><img src="img/bison.jpg" alt="Two bison in dry grass"></figure><figure class="slide" data-cap="The Adirondacks, New York"><div style="background-image:url(img/summit.jpg)"></div><img src="img/summit.jpg" alt="Resting on a summit above a long lake"></figure><figure class="slide" data-cap="London"><div style="background-image:url(img/london.jpg)"></div><img src="img/london.jpg" alt="The clock tower at Westminster"></figure><figure class="slide" data-cap="Orange Line, Boston"><div style="background-image:url(img/train.jpg)"></div><img src="img/train.jpg" alt="Two people seen through a subway car window"></figure></div>
+<p id="cap" aria-live="off">Fly fishing in Fraser, Colorado, with Darla the bulldog</p>
+<div class="ctl"><button id="prev" type="button">Previous</button><button id="play" type="button">Pause</button><button id="next" type="button">Next</button></div></section>
+<style>footer{padding:110px 0;text-align:center;border-top:1px solid var(--line)}footer p{font-size:1.15rem}</style>
+<footer id="contact"><div class="wrap"><h2>Say hello</h2>
+<p>I'm glad to talk about books, rivers, Bindie or work.</p>
+<p><a href="mailto:maxwellfmorris97@gmail.com">maxwellfmorris97@gmail.com</a></p><p><a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a></p></div></footer>
+<style>body.on-photos header,body.on-photos main,body:not(.on-photos) #photos{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.band{overflow-x:auto}}</style>
+<script>
+// Clouds: soft noise that tiles sideways, painted once and drifted with CSS
+(()=>{
+function cloud(seed,cover){
+  const W=400,H=260,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d'),img=g.createImageData(W,H);
+  const rnd=(x,y)=>{const n=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;return n-Math.floor(n)};
+  const noise=(x,y,p)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h);
+    const a=rnd(i%p,j),b=rnd((i+1)%p,j),d=rnd(i%p,j+1),e=rnd((i+1)%p,j+1);
+    return a+(b-a)*u+(d-a)*v+(a-b-d+e)*u*v};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let s=0,amp=.5,p=6;
+    for(let o=0;o<5;o++){s+=amp*noise(x/W*p,y/H*p*1.7,p);amp*=.52;p*=2}
+    const fade=Math.max(0,Math.sin(Math.PI*Math.min(1,y/H*1.15)));
+    const a=Math.max(0,Math.min(1,(s-cover)*3.2))*fade,k=(y*W+x)*4;
+    img.data[k]=240;img.data[k+1]=246;img.data[k+2]=252;img.data[k+3]=a*215;
+  }
+  g.putImageData(img,0,0);return 'url('+c.toDataURL()+')';
+}
+const layers=document.querySelectorAll('.cloud');
+layers[0].style.backgroundImage=cloud(3,.52);layers[1].style.backgroundImage=cloud(11,.47);
+})();
+(()=>{
+const slides=[...document.querySelectorAll('.slide')],n=slides.length,cap=document.getElementById('cap'),stage=document.getElementById('stage'),play=document.getElementById('play');
+let i=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,timer,x0=null,swiped=false;
+function show(){
+  slides.forEach((s,k)=>{let d=((k-i)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
+    s.style.transform=`translateX(${d*58}%) scale(${1-a*.16})`;s.style.zIndex=10-a;s.style.opacity=a>2?0:1;s.style.filter=a?`brightness(${1-a*.3})`:'none';
+    s.style.pointerEvents=a>2?'none':'auto';s.setAttribute('aria-hidden',d!==0)});
+  cap.textContent=slides[i].dataset.cap;
+}
+function go(k){i=(k+n)%n;show();arm()}
+function arm(){clearTimeout(timer);play.textContent=playing?'Pause':'Play';
+  if(playing)timer=setTimeout(()=>{if(!hover&&!document.hidden&&document.body.classList.contains('on-photos'))go(i+1);else arm()},4500)}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+play.onclick=()=>{playing=!playing;arm()};
+slides.forEach((s,k)=>s.onclick=()=>{if(!swiped&&k!==i)go(k)});
+stage.onpointerenter=e=>{if(e.pointerType==='mouse')hover=true};stage.onpointerleave=()=>{hover=false;x0=null};
+stage.onpointerdown=e=>{x0=e.clientX;swiped=false};
+stage.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){swiped=true;go(i+(e.clientX<x0?1:-1))}x0=null};
+stage.ondragstart=e=>e.preventDefault();
+addEventListener('keydown',e=>{if(!document.body.classList.contains('on-photos'))return;if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+show();arm();addEventListener('hashchange',arm);
+})();
+(()=>{
+const links=[...document.querySelectorAll('nav a')];
+function route(){
+  const id=location.hash.slice(1),photos=id==='photos';
+  document.body.classList.toggle('on-photos',photos);
+  links.forEach(a=>a.getAttribute('href')==='#photos'&&photos?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const t=!photos&&id!=='home'&&document.getElementById(id);
+  requestAnimationFrame(()=>t?t.scrollIntoView():scrollTo({top:0,behavior:'instant'}));
+}
+addEventListener('hashchange',route);route();
+})();
+(()=>{
+const f=document.getElementById('ask'),q=document.getElementById('q'),note=document.getElementById('sent'),btn=f.querySelector('button');
+q.addEventListener('input',()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit()}});
+f.addEventListener('submit',async e=>{e.preventDefault();if(!q.value.trim()||btn.disabled)return;btn.disabled=true;
+  try{const key='sb_publishable_GMlPhNZtf7l-tVwKmoZmlw_6MrJYL52';// public key; the table is locked down by row level security
+    const r=await fetch('https://yofqsmprpvbeofkmfwbn.supabase.co/functions/v1/ask',{method:'POST',headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    if(!r.ok)throw 0;f.reset();q.style.height='auto';note.textContent='Thanks, your question is on its way.'}
+  catch{note.textContent="That didn't send. Please email maxwellfmorris97@gmail.com instead."}
+  note.hidden=false;btn.disabled=false});
+})();
+</script>
+</body>
+</html>
