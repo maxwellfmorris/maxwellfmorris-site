@@ -3,61 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maxwell F. Morris</title>
-<meta name="claude:search" content="Personal website of Maxwell F. Morris. It has a sky with drifting clouds, a short introduction, work history, the Bindie book and wine pairing app he created, and a rotating carousel of his photographs.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>Maxwell Morris</title>
+<meta name="claude:search" content="Personal website of Maxwell Morris. It has a sky with drifting clouds, a short introduction, work history, the Bindie book and wine pairing app he created, and a rotating carousel of his photographs.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400,100,1&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* Open sky at the top, night below; photos float on both */
-:root{--night:#0b1418;--card:#13232a;--line:#24373f;--ink:#f4f8fa;--muted:#a9bcc4;--sky:#2a679f;--sun:#f4b274;--display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
+:root{--night:#0b1418;--card:#13232a;--line:#24373f;--ink:#f4f8fa;--muted:#a9bcc4;--sky:#2a679f;--sun:#f4b274;--display:"Fraunces",Georgia,serif;--body:"Nunito",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--muted);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
-h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);line-height:1.02;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:400;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--ink);line-height:1.02;margin:0;text-wrap:balance}
 h2{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.02em}h3{font-size:1.5rem}
 a{color:var(--ink);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 p{margin:.7em 0}img{max-width:100%}figure{margin:0}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.btn{display:inline-block;padding:13px 22px;border-radius:10px;background:#fff;color:#0b1418;text-decoration:none;font-weight:500;transition:transform .25s}.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;background:#fff;color:#0b1418;text-decoration:none;font-weight:500;transition:transform .25s}.btn:hover{transform:translateY(-2px)}
 .ghost{background:rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
 <style>
-nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1040px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-radius:14px;background:rgba(11,20,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.95rem}
-nav a{text-decoration:none;padding:6px 14px;border-radius:8px}nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.14)}
-nav .home{margin-right:auto;font-family:var(--display);font-size:1.2rem}
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1040px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 14px;border-radius:28px;background:rgba(11,20,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.95rem}
+nav a{text-decoration:none;padding:6px 14px;border-radius:999px}nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.14)}
+nav .home{margin-right:auto;font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:1.3rem}
 @media(max-width:600px){nav .home{flex-basis:100%}nav a{padding:5px 10px}}
 </style>
-<nav aria-label="Sections"><a class="home" href="#home">Maxwell F. Morris</a><a href="#work">Work</a><a href="#bindie">Bindie</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a class="home" href="#home">Maxwell Morris</a><a href="#work">Work</a><a href="#bindie">Bindie</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
 <style>
 .sky{position:relative;overflow:hidden;background:linear-gradient(#1d4f86 0%,#3a7bb3 45%,#8fb6d6 72%,var(--night) 100%);text-align:center;padding:150px 0 40px}
 .cloud{position:absolute;top:0;left:0;height:100%;width:calc(100% + 1600px);background-repeat:repeat-x;background-size:1600px 100%;animation:drift 70s linear infinite;will-change:transform;pointer-events:none}
 .cloud.b{animation-duration:130s;opacity:.6}
 @keyframes drift{to{transform:translate3d(-1600px,0,0)}}
 .sky .wrap{position:relative}
-h1{font-size:clamp(3.4rem,10vw,7.5rem);letter-spacing:-.025em;color:#fff}
+h1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.12em;font-size:clamp(3.4rem,10vw,7.5rem);line-height:1.15;color:#fff}
+h1 svg{width:1.25em;height:auto;fill:none;stroke:#ffd9ae;stroke-linecap:round}
+@media(max-width:600px){h1{flex-direction:column}h1 svg{width:1.6em;margin:-.1em 0}}
 .lede{max-width:44ch;margin:24px auto 30px;color:#fff;font-size:1.2rem;text-shadow:0 1px 12px rgba(9,40,70,.45)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ask input[type=email]{order:3;flex-basis:100%;min-width:0;border:0;border-top:1px solid #dbe5e9;outline:0;background:none;color:#0b1418;font:400 .95rem var(--body);padding:10px 10px 4px}.ask input::placeholder{color:#51666f}
-.ask{flex-wrap:wrap;display:flex;align-items:flex-end;gap:8px;max-width:520px;margin:0 auto;padding:8px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(9,30,55,.3)}
+.ask{flex-wrap:wrap;display:flex;align-items:flex-end;gap:8px;max-width:520px;margin:0 auto;padding:8px;background:#fff;border-radius:32px;box-shadow:0 14px 40px rgba(9,30,55,.3)}
 .ask:focus-within{outline:3px solid var(--sun)}
 .ask textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:#0b1418;font:400 1.05rem/1.5 var(--body);padding:8px 10px;max-height:160px}
 .ask textarea::placeholder{color:#51666f}
-.ask button{border:0;border-radius:10px;padding:10px 20px;background:#0b1418;color:#fff;font:500 1rem var(--body);cursor:pointer}
+.ask button{border:0;border-radius:999px;padding:10px 24px;background:#0b1418;color:#fff;font:500 1rem var(--body);cursor:pointer}
 .sent{max-width:520px;margin:14px auto 0;color:#fff;font-size:.95rem;background:rgba(11,20,24,.55);border-radius:12px;padding:10px 14px}
 .sent button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .alt{margin-top:14px}
 .rise{max-width:560px;margin:56px auto 0;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
-.rise img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:22px;border:6px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.rise img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:999px 999px 24px 24px / 45% 45% 24px 24px;border:6px solid rgba(255,255,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .rise figcaption{font-size:.95rem;padding-top:12px;color:var(--muted)}
 @keyframes rise{from{transform:translateY(90px)}}
 </style>
 <header class="sky" id="sky"><div class="cloud b" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div>
-<div class="wrap"><h1>Maxwell F. Morris</h1>
+<div class="wrap"><h1><span>Maxwell</span> <svg viewBox="0 0 150 110" aria-hidden="true"><path stroke-width="3.5" d="M4 78C30 96 62 70 74 46C86 18 58 8 52 30C46 56 80 80 108 62C118 55 126 50 130 56M130 56c2 10 14 12 16 2c1-5-3-8-6-5"/><path stroke-width="2" d="M130 56l-10-12M130 56l-2-16M130 56l8-13"/></svg> <span>Morris</span></h1>
 <p class="lede">I live in Boston after five years in Denver. I like to read, ski, run, golf and fly fish, and I created Bindie, a book and wine pairing app.</p>
 <form id="ask" class="ask" name="question"><p hidden><label>Leave empty <input name="company"></label></p><label for="q" class="sr">Ask me anything</label>
 <textarea id="q" name="question" rows="1" maxlength="1000" placeholder="Ask me anything" required></textarea>
-<button type="submit">Send</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
+<button type="submit">Cast it</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
 <p id="sent" class="sent" role="status" hidden></p>
 <p class="alt"><a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a></p>
 <figure class="rise"><img src="img/river.jpg" alt="Fly fishing in a mountain river with a bulldog alongside"><figcaption>Fly fishing in Fraser, Colorado, with Darla the bulldog</figcaption></figure></div></header>
@@ -97,7 +99,7 @@ section{padding:96px 0}
 .slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 #cap{min-height:1.6em;color:var(--ink);margin:22px 16px}
 .ctl{display:flex;justify-content:center;gap:10px}
-.ctl button{font:500 .95rem var(--body);color:var(--ink);background:rgba(255,255,255,.12);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.ctl button{font:500 .95rem var(--body);color:var(--ink);background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
 </style>
 <section id="photos" aria-roledescription="carousel"><h2>From the road and the trail</h2>
 <div class="stage" id="stage"><figure class="slide" data-cap="Fly fishing in Fraser, Colorado, with Darla the bulldog"><div style="background-image:url(img/river.jpg)"></div><img src="img/river.jpg" alt="Fly fishing in a mountain river with a bulldog alongside"></figure><figure class="slide" data-cap="Valley of the Gods, Utah"><div style="background-image:url(img/redrock.jpg)"></div><img src="img/redrock.jpg" alt="Red sandstone butte in low sun"></figure><figure class="slide" data-cap="Kyoto"><div style="background-image:url(img/kyoto.jpg)"></div><img src="img/kyoto.jpg" alt="Pagoda silhouetted against a sunset"></figure><figure class="slide" data-cap="Bison in the Badlands"><div style="background-image:url(img/bison.jpg)"></div><img src="img/bison.jpg" alt="Two bison in dry grass"></figure><figure class="slide" data-cap="The Adirondacks, New York"><div style="background-image:url(img/summit.jpg)"></div><img src="img/summit.jpg" alt="Resting on a summit above a long lake"></figure><figure class="slide" data-cap="London"><div style="background-image:url(img/london.jpg)"></div><img src="img/london.jpg" alt="The clock tower at Westminster"></figure><figure class="slide" data-cap="Orange Line, Boston"><div style="background-image:url(img/train.jpg)"></div><img src="img/train.jpg" alt="Two people seen through a subway car window"></figure></div>
