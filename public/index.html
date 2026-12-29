@@ -4,25 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxwell Morris</title>
-<meta name="description" content="Maxwell Morris: Boston, fly fishing, books and Bindie.">
+<meta name="description" content="Maxwell Morris: Boston, travel, books and Bindie.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400,100,1&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+#page{position:relative}
+#line{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible;fill:none;stroke:#ffd9ae;stroke-width:2.5;stroke-linecap:round}
+.sky .wrap,main .wrap,footer .wrap{position:relative;z-index:3}
+.sky{padding-bottom:110px}
+.rod{display:block;width:min(720px,94%);height:auto;margin:-6px auto 0;overflow:visible}
+.pile{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:36px 0 0}
+.print{--x:0px;--y:0px;position:relative;margin:0 -2px 14px;padding:9px 9px 6px;border:0;border-radius:6px;background:#fbf8f2;color:#22333b;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.print.wide{width:310px}.print.tall{width:240px}
+.print img{display:block;width:100%;height:auto;pointer-events:none}
+.print span{display:block;padding-top:6px;font:italic 1rem var(--display)}
+.print:active{cursor:grabbing}
+@media(max-width:600px){.print.wide{width:80%}.print.tall{width:62%}}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px}
+.three{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.phones{display:flex;justify-content:center;margin:36px 0}
+.phones img{width:min(230px,32vw);height:auto;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.5);margin:0 -6px}
+.phones img:nth-child(1){transform:rotate(-6deg)}.phones img:nth-child(3){transform:rotate(6deg)}
+.now{margin-top:28px}.now img{display:block;width:min(200px,55vw);height:auto;margin:0 auto 16px;border-radius:4px;box-shadow:0 20px 48px rgba(0,0,0,.55)}.now img[hidden]{display:none}.now strong{display:block;font:italic 400 1.6rem var(--display);color:var(--ink)}
+dialog{border:0;padding:10px;border-radius:10px;background:#fbf8f2;color:#22333b;text-align:center;max-width:94vw}
+dialog::backdrop{background:rgba(5,10,14,.85)}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+dialog button{font:600 1rem var(--body);border:0;background:#0b1418;color:#fff;border-radius:999px;padding:8px 20px;cursor:pointer}
+@media(max-width:600px){nav .jump{display:none}}
+</style>
 </head>
 <body>
-<nav aria-label="Pages"><a class="home" href="./">Maxwell Morris</a><a href="work.html">Work</a><a href="bindie.html">Bindie</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></nav>
-<script>const h=location.hash.slice(1);if(['work','bindie','photos','contact'].includes(h))location.replace(h+'.html')</script>
-<header class="sky" id="sky"><div class="cloud b" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div>
-<div class="wrap"><h1><span>Maxwell</span> <svg viewBox="0 0 150 110" aria-hidden="true"><path stroke-width="3.5" d="M4 78C30 96 62 70 74 46C86 18 58 8 52 30C46 56 80 80 108 62C118 55 126 50 130 56M130 56c2 10 14 12 16 2c1-5-3-8-6-5"/><path stroke-width="2" d="M130 56l-10-12M130 56l-2-16M130 56l8-13"/></svg> <span>Morris</span></h1>
-<p class="lede">I live in Boston after five years in Denver. I like to read, ski, run, golf and fly fish, and I created Bindie, a book and wine pairing app.</p>
+<nav aria-label="Pages"><a class="home" href="./">Maxwell Morris</a><a class="jump" href="#travel">Travel</a><a class="jump" href="#reading">Reading</a><a href="work.html">Work</a><a href="bindie.html">Bindie</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></nav>
+<div id="page">
+<svg id="line" aria-hidden="true"><path id="cast"/><g id="fly" stroke-width="2"><path d="M0 0c2 9 13 11 15 2c1-5-3-8-6-5M0 0l-9-11M0 0l-1-15M0 0l8-12"/></g></svg>
+<header class="sky" id="top"><div class="cloud b" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div><div class="wrap">
+<h1><span>Maxwell</span> <span>Morris</span></h1>
+<svg class="rod" viewBox="0 0 700 64" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round">
+<path d="M10 40L96 36" stroke="#c79a6b" stroke-width="13"/><path d="M96 36Q420 30 690 10" stroke-width="3"/>
+<circle cx="72" cy="53" r="9" stroke-width="3"/><circle cx="72" cy="53" r="2" stroke-width="2"/>
+<g stroke-width="2"><circle cx="250" cy="34" r="4"/><circle cx="420" cy="28" r="3.5"/><circle cx="570" cy="21" r="3"/></g>
+<circle id="tip" cx="690" cy="10" r="2" fill="#ffd9ae" stroke="none"/></svg>
+<p class="lede">I live in Boston after five years in Denver. Mostly you'll find me traveling, reading, or building Bindie, with some skiing, golf and fly fishing in between. I love music too, especially the Grateful Dead, Widespread Panic and Sturgill Simpson.</p>
 <form id="ask" class="ask" name="question"><p hidden><label>Leave empty <input name="company"></label></p><label for="q" class="sr">Ask me anything</label>
 <textarea id="q" name="question" rows="1" maxlength="1000" placeholder="Ask me anything" required></textarea>
 <button type="submit">Cast it</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
 <p id="sent" class="sent" role="status" hidden></p>
-<p class="alt"><a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a></p>
-<figure class="rise"><img src="img/river.jpg" alt="Fly fishing in a mountain river with a bulldog alongside"><figcaption>Fly fishing in Fraser, Colorado, with Darla the bulldog</figcaption></figure></div></header>
-<main><div class="band"><div class="track"><a href="photos.html"><img src="img/redrock.jpg" alt="Valley of the Gods, Utah" width="1600" height="1066"></a><a href="photos.html"><img src="img/kyoto.jpg" alt="Kyoto" width="900" height="1600"></a><a href="photos.html"><img src="img/bison.jpg" alt="Bison in the Badlands" width="1600" height="1067"></a><a href="photos.html"><img src="img/summit.jpg" alt="The Adirondacks, New York" width="1501" height="1000"></a><a href="photos.html"><img src="img/london.jpg" alt="London" width="1600" height="900"></a><a href="photos.html"><img src="img/train.jpg" alt="Orange Line, Boston" width="1600" height="900"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/redrock.jpg" alt="Valley of the Gods, Utah" width="1600" height="1066"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/kyoto.jpg" alt="Kyoto" width="900" height="1600"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/bison.jpg" alt="Bison in the Badlands" width="1600" height="1067"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/summit.jpg" alt="The Adirondacks, New York" width="1501" height="1000"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/london.jpg" alt="London" width="1600" height="900"></a><a tabindex="-1" aria-hidden="true" href="photos.html"><img src="img/train.jpg" alt="Orange Line, Boston" width="1600" height="900"></a></div></div></main>
-<footer><div class="wrap"><h2>Say hello</h2><p><a href="contact.html">Get in touch</a></p></div></footer>
+
+</div></header>
+<main>
+<section id="travel" data-side="l"><div class="wrap center"><h2>Travel</h2><p>Drag them around, or tap one for a closer look.</p><div class="pile"><button class="print tall" style="--r:-4deg"><img src="img/ginkaku.jpg" alt="Ginkaku-ji, Kyoto" width="788" height="1400" draggable="false" loading="lazy"><span>Ginkaku-ji, Kyoto</span></button><button class="print wide" style="--r:3deg"><img src="img/garden.jpg" alt="Garden of the Gods, Colorado" width="1400" height="1050" draggable="false" loading="lazy"><span>Garden of the Gods, Colorado</span></button><button class="print tall" style="--r:-2deg"><img src="img/boston.jpg" alt="City Hall and Faneuil Hall, Boston" width="788" height="1400" draggable="false" loading="lazy"><span>City Hall and Faneuil Hall, Boston</span></button><button class="print wide" style="--r:4deg"><img src="img/mesa.jpg" alt="Mesa Verde, Colorado" width="1400" height="788" draggable="false" loading="lazy"><span>Mesa Verde, Colorado</span></button><button class="print wide" style="--r:-3deg"><img src="img/redrock.jpg" alt="Valley of the Gods, Utah" width="1400" height="933" draggable="false" loading="lazy"><span>Valley of the Gods, Utah</span></button><button class="print tall" style="--r:2deg"><img src="img/kyoto.jpg" alt="Kyoto at sunset" width="787" height="1400" draggable="false" loading="lazy"><span>Kyoto at sunset</span></button><button class="print wide" style="--r:-5deg"><img src="img/bison.jpg" alt="Bison in the Badlands" width="1400" height="934" draggable="false" loading="lazy"><span>Bison in the Badlands</span></button><button class="print wide" style="--r:3deg"><img src="img/london.jpg" alt="London" width="1400" height="788" draggable="false" loading="lazy"><span>London</span></button><button class="print wide" style="--r:-2deg"><img src="img/tent.jpg" alt="Camp at dusk" width="1400" height="1050" draggable="false" loading="lazy"><span>Camp at dusk</span></button><button class="print wide" style="--r:4deg"><img src="img/marsh.jpg" alt="Evening on the water" width="1400" height="1050" draggable="false" loading="lazy"><span>Evening on the water</span></button><button class="print wide" style="--r:-3deg"><img src="img/summit.jpg" alt="The Adirondacks, New York" width="1400" height="933" draggable="false" loading="lazy"><span>The Adirondacks, New York</span></button></div></div></section>
+<section id="bindie" data-side="r"><div class="wrap center"><h2>Bindie</h2><p>Bindie pairs books with wine. It started with Shea, my fiance, an avid reader who came up with the idea, and I created the app.</p>
+<div class="phones"><img src="img/bindie-pair.jpg" alt="Bindie home screen" width="640" height="1288" loading="lazy"><img src="img/bindie-reverse.jpg" alt="A wine paired with Anna Karenina" width="640" height="1288" loading="lazy"><img src="img/bindie-max.jpg" alt="My Bindie profile" width="640" height="1288" loading="lazy"></div>
+<div class="acts"><a class="btn" href="https://apps.apple.com/us/app/bindie/id6792808996">Get it on the App Store</a><a class="btn ghost" href="https://bindie.ai/">Visit bindie.ai</a></div></div></section>
+<section id="reading" data-side="l"><div class="wrap center"><h2>Reading</h2><figure class="now"><img id="cover" src="img/reading.jpg" alt="Cover of Oh William!" width="352" height="545"><figcaption><strong id="book-title">Oh William!</strong><span id="book-author">Elizabeth Strout</span></figcaption></figure></div></section>
+<section id="outside" data-side="r"><div class="wrap center"><h2>And outside</h2><div class="pile"><button class="print tall" style="--r:-3deg"><img src="img/river.jpg" alt="Fraser, Colorado, with Darla" width="1050" height="1400" draggable="false" loading="lazy"><span>Fraser, Colorado, with Darla</span></button><button class="print tall" style="--r:3deg"><img src="img/ski.jpg" alt="Powder day" width="1050" height="1400" draggable="false" loading="lazy"><span>Powder day</span></button><button class="print tall" style="--r:-2deg"><img src="img/golf.jpg" alt="Fall golf" width="1050" height="1400" draggable="false" loading="lazy"><span>Fall golf</span></button></div></div></section>
+</main>
+<footer id="hello"><div class="wrap"><h2 id="end">Say hello</h2><p class="socials"><a href="https://www.linkedin.com/in/maxwell-morris">LinkedIn</a><a href="https://www.instagram.com/bindiebooks/">Bindie on Instagram</a><a href="https://x.com/bindie_ai">Bindie on X</a></p><p>maxwellfmorris97@gmail.com</p></div></footer>
+</div>
+<dialog id="big"><img alt=""><p></p><form method="dialog"><button>Close</button></form></dialog>
 <button id="music" type="button" aria-pressed="false">Play music</button>
 <script src="site.js"></script>
+<script src="line.js"></script>
+<script src="reading.js"></script>
 </body>
 </html>
