@@ -61,16 +61,3 @@ function draw(){
 addEventListener('scroll',draw,{passive:true});
 new ResizeObserver(build).observe(page);
 })();
-// Loose photos: drag to move, tap to enlarge
-(()=>{
-const big=document.getElementById('big');let z=1;
-document.querySelectorAll('.print').forEach(el=>{
-  let s=null,x=0,y=0,moved=false;
-  el.addEventListener('pointerdown',e=>{s={px:e.clientX-x,py:e.clientY-y,cx:e.clientX,cy:e.clientY};moved=false;el.style.zIndex=++z;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!s)return;if(Math.hypot(e.clientX-s.cx,e.clientY-s.cy)>6)moved=true;if(!moved)return;
-    x=e.clientX-s.px;y=e.clientY-s.py;el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px')});
-  el.addEventListener('pointerup',()=>s=null);el.addEventListener('pointercancel',()=>s=null);
-  el.addEventListener('click',()=>{if(moved){moved=false;return}const i=el.querySelector('img');big.querySelector('img').src=i.src;big.querySelector('img').alt=i.alt;big.querySelector('p').textContent=i.alt;big.showModal()});
-});
-big.addEventListener('click',e=>{if(e.target===big)big.close()});
-})();
