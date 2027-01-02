@@ -23,6 +23,9 @@ footer{padding-bottom:280px}
 .phones img:nth-child(1){transform:rotate(-6deg)}.phones img:nth-child(3){transform:rotate(6deg)}
 .now{margin-top:28px}.now img{display:block;width:min(200px,55vw);height:auto;margin:0 auto 16px;border-radius:4px;box-shadow:0 20px 48px rgba(0,0,0,.55)}.now img[hidden]{display:none}.now strong{display:block;font:italic 400 1.6rem var(--display);color:var(--ink)}
 @media(max-width:600px){nav .jump{display:none}}
+/* the ball stands in for the o */
+#o{color:transparent;text-shadow:none}
+#base{display:inline-block;width:0;height:0}
 </style>
 </head>
 <body>
@@ -31,7 +34,7 @@ footer{padding-bottom:280px}
 <svg id="path" aria-hidden="true"><g id="cup"><circle r="23" fill="#eeede6"/><circle r="19.5" fill="#222421"/><circle cy="3" r="15" fill="#0c0d0c"/></g><path id="trail" fill="none"/><g id="dots" fill="#fff" fill-opacity=".7"/></svg>
 <div id="shadow" aria-hidden="true"></div><canvas id="ball" aria-hidden="true"></canvas>
 <header class="sky" id="top"><div class="wrap">
-<h1><span>Maxwell</span> <span>Morris</span></h1>
+<h1><span>Maxwell</span> <span>M<span id="o">o</span><i id="base"></i>rris</span></h1>
 <p class="lede">I live in Boston after five years in Denver. Mostly you'll find me traveling, reading, or building Bindie, with some skiing, golf and fly fishing in between. I love music too, especially the Grateful Dead, Widespread Panic and Sturgill Simpson.</p>
 <form id="ask" class="ask" name="question"><p hidden><label>Leave empty <input name="company"></label></p><label for="q" class="sr">Ask me anything</label>
 <textarea id="q" name="question" rows="1" maxlength="1000" placeholder="Ask me anything" required></textarea>

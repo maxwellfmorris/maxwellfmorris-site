@@ -7,7 +7,7 @@ for(var i=0;i<250;i++){var y=1-2*(i+.5)/250,r=Math.sqrt(1-y*y),t=i*2.39996;D.pus
 for(var j=0;j<TH;j++)for(var i=0;i<TW;i++){var la=(j+.5)/TH*Math.PI,lo=(i+.5)/TW*6.28318,n=[Math.sin(la)*Math.cos(lo),Math.cos(la),Math.sin(la)*Math.sin(lo)],best=9,b;
 for(var k=0;k<D.length;k++){var q=D[k],d=(n[0]-q[0])**2+(n[1]-q[1])**2+(n[2]-q[2])**2;if(d<best){best=d;b=q}}
 var dd=Math.sqrt(best),f=dd<.105?Math.sin(Math.PI*dd/.105)*.42/(dd||1):0,o=(j*TW+i)*3;for(k=0;k<3;k++)tex[o+k]=(b[k]-n[k])*f}
-var N=72;cv.width=cv.height=N;var cx=cv.getContext('2d'),img=cx.createImageData(N,N),M=[1,0,0,0,1,0,0,0,1];
+var N=96;cv.width=cv.height=N;var cx=cv.getContext('2d'),img=cx.createImageData(N,N),M=[1,0,0,0,1,0,0,0,1];
 function draw(){var h=N/2,rr=h-1;for(var j=0;j<N;j++)for(var i=0;i<N;i++){var x=(i+.5-h)/rr,y=(j+.5-h)/rr,q=x*x+y*y,e=(1-Math.sqrt(q))*rr,o=(j*N+i)*4;if(e<-.5){img.data[o+3]=0;continue}
 var z=Math.sqrt(Math.max(0,1-q)),a=M[0]*x+M[3]*y+M[6]*z,bb=M[1]*x+M[4]*y+M[7]*z,c=M[2]*x+M[5]*y+M[8]*z;
 var v=Math.acos(Math.max(-1,Math.min(1,bb)))/Math.PI*(TH-1)|0,u=((Math.atan2(c,a)/6.28318+1)%1)*TW|0,k=(v*TW+u)*3,A=tex[k],B=tex[k+1],C=tex[k+2];
@@ -16,15 +16,18 @@ img.data[o]=g;img.data[o+1]=g+3;img.data[o+2]=Math.min(255,g+9);img.data[o+3]=25
 cx.putImageData(img,0,0)}
 function roll(dx,dy){var d=Math.hypot(dx,dy);if(!d)return;var ax=-dy/d,ay=dx/d,t=d/16,c=Math.cos(t),s_=Math.sin(t),C=1-c;
 var Q=[c+ax*ax*C,ax*ay*C,ay*s_,ax*ay*C,c+ay*ay*C,-ax*s_,-ay*s_,ax*s_,c],O=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++)O[i*3+j]=Q[i*3]*M[j]+Q[i*3+1]*M[3+j]+Q[i*3+2]*M[6+j];M=O}
-let len=0,pts=[],start,end,dotEls=[],shown=0,ypos=null,last=null,busy=false;
+let big=1,len=0,pts=[],start,end,dotEls=[],shown=0,ypos=null,last=null,busy=false;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function build(){
   svg.style.display='none';
   const w=page.clientWidth,h=page.offsetHeight;svg.style.display='';
   svg.setAttribute('width',w);svg.setAttribute('height',h);
   const o=page.getBoundingClientRect(),off=Math.min(w*.33,520);
-  // starts on screen, then one gentle bend per section, alternating sides
-  start=[w/2+off,140];const P=[start];
+  // starts as the o in Morris, rolls out to the side, then one gentle bend per section
+  const name=$('o'),r=name.getBoundingClientRect(),size=parseFloat(getComputedStyle(name).fontSize)*.5;
+  big=size/32;start=[r.left-o.left+r.width/2,$('base').getBoundingClientRect().top-o.top-size/2];
+  const lede=document.querySelector('.lede').getBoundingClientRect();
+  const P=[start,[w/2+off,lede.top-o.top+lede.height/2]];
   document.querySelectorAll('main section').forEach((s,i)=>{const r=s.getBoundingClientRect();P.push([w/2+(i%2?off:-off),r.top-o.top+r.height/2])});
   end=[w/2,h-130];P.push(end);
   let d='M'+P[0];
@@ -55,9 +58,10 @@ function tick(){
   if(last){roll(q.x-last.x,q.y-last.y)}
   if(!last||q.x!==last.x||q.y!==last.y)draw();
   last=q;
-  cv.style.transform=`translate3d(${q.x-16}px,${q.y-16}px,0) scale(${1-sunk*.35})`;cv.style.filter=sunk?`brightness(${1-sunk*.5})`:'';
-  sh.style.transform=`translate3d(${q.x-14}px,${q.y-12}px,0)`;sh.style.opacity=1-sunk;
-  const n=Math.min(dotEls.length,Math.ceil(l/12));
+  const size=big+(1-big)*Math.min(1,l/220);
+  cv.style.transform=`translate3d(${q.x-16}px,${q.y-16}px,0) scale(${size*(1-sunk*.35)})`;cv.style.filter=sunk?`brightness(${1-sunk*.5})`:'';
+  sh.style.transform=`translate3d(${q.x-14}px,${q.y-12}px,0)`;sh.style.opacity=Math.min(1,l/90)*(1-sunk);
+  const n=l<30?0:Math.min(dotEls.length,Math.ceil(l/12));
   while(shown<n)dotEls[shown++].style.display='';
   while(shown>n)dotEls[--shown].style.display='none';
   if(ypos!==t)go();
@@ -66,4 +70,5 @@ function go(){if(!busy){busy=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',go,{passive:true});
 addEventListener('resize',go);
 new ResizeObserver(build).observe(page);
+document.fonts.ready.then(build);
 })();
