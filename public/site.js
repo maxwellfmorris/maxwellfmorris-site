@@ -1,24 +1,3 @@
-// Clouds: soft noise that tiles sideways, painted once and drifted with CSS
-(()=>{
-function cloud(seed,cover){
-  const W=400,H=260,c=document.createElement('canvas');c.width=W;c.height=H;
-  const g=c.getContext('2d'),img=g.createImageData(W,H);
-  const rnd=(x,y)=>{const n=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;return n-Math.floor(n)};
-  const noise=(x,y,p)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h);
-    const a=rnd(i%p,j),b=rnd((i+1)%p,j),d=rnd(i%p,j+1),e=rnd((i+1)%p,j+1);
-    return a+(b-a)*u+(d-a)*v+(a-b-d+e)*u*v};
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    let s=0,amp=.5,p=6;
-    for(let o=0;o<5;o++){s+=amp*noise(x/W*p,y/H*p*1.7,p);amp*=.52;p*=2}
-    const fade=Math.max(0,Math.sin(Math.PI*Math.min(1,y/H*1.15)));
-    const a=Math.max(0,Math.min(1,(s-cover)*3.2))*fade,k=(y*W+x)*4;
-    img.data[k]=240;img.data[k+1]=246;img.data[k+2]=252;img.data[k+3]=a*215;
-  }
-  g.putImageData(img,0,0);return 'url('+c.toDataURL()+')';
-}
-const layers=document.querySelectorAll('.cloud');
-layers[0].style.backgroundImage=cloud(3,.52);layers[1].style.backgroundImage=cloud(11,.47);
-})();
 if(document.getElementById('ask'))
 (()=>{
 const f=document.getElementById('ask'),q=document.getElementById('q'),note=document.getElementById('sent'),btn=f.querySelector('button');

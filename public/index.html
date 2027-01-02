@@ -9,10 +9,12 @@
 <link rel="stylesheet" href="style.css">
 <style>
 #page{position:relative}
-#line{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible;fill:none;stroke:#ffd9ae;stroke-width:2.5;stroke-linecap:round}
+#path{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}
+#ball,#shadow{position:absolute;left:0;top:0;width:32px;height:32px;pointer-events:none;z-index:1}
+#shadow{border-radius:50%;background:rgba(0,0,0,.4);filter:blur(4px)}
+footer{padding-bottom:280px}
 .sky .wrap,main .wrap,footer .wrap{position:relative;z-index:3}
 .sky{padding-bottom:110px}
-.rod{display:block;width:min(720px,94%);height:auto;margin:-6px auto 0;overflow:visible}
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px}
 .three{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
 .phones{display:flex;justify-content:center;margin:36px 0}
@@ -25,18 +27,14 @@
 <body>
 <nav aria-label="Pages"><a class="home" href="./">Maxwell Morris</a><a class="jump" href="#travel">Travel</a><a class="jump" href="#reading">Reading</a><a href="work.html">Work</a><a href="bindie.html">Bindie</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></nav>
 <div id="page">
-<svg id="line" aria-hidden="true"><path id="cast"/><g id="fly" stroke-width="2"><path d="M0 0c2 9 13 11 15 2c1-5-3-8-6-5M0 0l-9-11M0 0l-1-15M0 0l8-12"/></g></svg>
-<header class="sky" id="top"><div class="cloud b" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div><div class="wrap">
+<svg id="path" aria-hidden="true"><defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path id="mask-path" fill="none" stroke="#fff" stroke-width="12"/></mask></defs><g id="cup"><circle r="23" fill="#eeede6"/><circle r="19.5" fill="#222421"/><circle cy="3" r="15" fill="#0c0d0c"/></g><path id="trail" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 12" mask="url(#reveal)"/></svg>
+<div id="shadow" aria-hidden="true"></div><canvas id="ball" aria-hidden="true"></canvas>
+<header class="sky" id="top"><div class="wrap">
 <h1><span>Maxwell</span> <span>Morris</span></h1>
-<svg class="rod" viewBox="0 0 700 64" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round">
-<path d="M10 40L96 36" stroke="#c79a6b" stroke-width="13"/><path d="M96 36Q420 30 690 10" stroke-width="3"/>
-<circle cx="72" cy="53" r="9" stroke-width="3"/><circle cx="72" cy="53" r="2" stroke-width="2"/>
-<g stroke-width="2"><circle cx="250" cy="34" r="4"/><circle cx="420" cy="28" r="3.5"/><circle cx="570" cy="21" r="3"/></g>
-<circle id="tip" cx="690" cy="10" r="2" fill="#ffd9ae" stroke="none"/></svg>
 <p class="lede">I live in Boston after five years in Denver. Mostly you'll find me traveling, reading, or building Bindie, with some skiing, golf and fly fishing in between. I love music too, especially the Grateful Dead, Widespread Panic and Sturgill Simpson.</p>
 <form id="ask" class="ask" name="question"><p hidden><label>Leave empty <input name="company"></label></p><label for="q" class="sr">Ask me anything</label>
 <textarea id="q" name="question" rows="1" maxlength="1000" placeholder="Ask me anything" required></textarea>
-<button type="submit">Cast it</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
+<button type="submit">Send</button><label for="from" class="sr">Your email, if you want a reply</label><input id="from" name="email" type="email" autocomplete="email" placeholder="Your email, if you want a reply"></form>
 <p id="sent" class="sent" role="status" hidden></p>
 
 </div></header>
@@ -54,7 +52,7 @@
 <button id="music" type="button" aria-pressed="false">Play music</button>
 <script src="site.js"></script>
 <script src="deck.js"></script>
-<script src="line.js"></script>
+<script src="ball.js"></script>
 <script src="reading.js"></script>
 </body>
 </html>
